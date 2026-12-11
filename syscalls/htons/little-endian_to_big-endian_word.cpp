@@ -15,4 +15,4 @@ int main()
 }
 
 // Compilation
-// g++ -Wall -O0 -g3 little-endian_to_big-endian.cpp -o little-endian_to_big-endian && ./little-endian_to_big-endian
+// g++ -Wall -O0 -g3 little-endian_to_big-endian_word.cpp -o little-endian_to_big-endian_word

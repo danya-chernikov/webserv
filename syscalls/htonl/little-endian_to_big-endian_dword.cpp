@@ -4,11 +4,11 @@
 
 int main()
 {
-	uint32_t port = 0x1234;
+	uint32_t address = 0x12345678;
 
-	uint32_t converted = htonl(port);
+	uint32_t converted = htonl(address);
 
-	std::cout << "0x" << std::hex << port << std::endl;
+	std::cout << "0x" << std::hex << address << std::endl;
 	std::cout << "0x" << std::hex << converted << std::endl;
 	
 	return 0;
