@@ -65,6 +65,7 @@ int main()
 			pids.push_back(pi);
 	}
 
+	// Must be almost the same as when executing `ps -flye -T | wc -l`
 	std::cout << "Number of processes (and threads): " << pids.size() << '\n';
 
 	// Now let's just choose an arbitrary unused PID
@@ -86,3 +87,8 @@ int main()
 
 	exit(EXIT_SUCCESS);
 }
+
+// Compilation
+// g++ -Wall get_error_string.cpp -o get_error_string
+
+// valgrind --tool=memcheck --leak-check=full --show-leak-kinds=all --track-origins=yes --track-fds=yes --num-callers=30 ./get_error_string

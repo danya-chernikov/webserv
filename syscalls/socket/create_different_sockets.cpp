@@ -41,3 +41,8 @@ int main()
 
 	exit(EXIT_SUCCESS);
 }
+
+// Compilation
+// g++ -Wall create_different_sockets.cpp -o create_different_sockets
+
+// valgrind --tool=memcheck --leak-check=full --show-leak-kinds=all --track-origins=yes --track-fds=yes --num-callers=30 ./create_different_sockets
