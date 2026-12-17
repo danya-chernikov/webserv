@@ -1,0 +1,1 @@
+g++ read_all_function_test.cpp error.cpp io.cpp -Wall -O0 -g3 -o read_all_function_test
