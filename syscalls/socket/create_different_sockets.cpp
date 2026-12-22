@@ -2,6 +2,8 @@
 #include <netinet/in.h>
 #include <unistd.h>
 
+#include <linux/netlink.h>
+
 #include <cstdlib>
 #include <cstdio> // for perror
 
@@ -26,6 +28,21 @@ int main()
 	}
 	std::cout << "IPv6 UDP socket was created\n";
 	close(sock);
+
+	/* Through this socket, you we send an RTM_GETLINK
+	 * request to the kernel and retrieve interface
+	 * statistics in the IFLA_STATS64 attribute.
+	 * Despite the presence of SOCK_RAW, root privileges
+	 * are not required for a standard statistics request
+	 * via NETLINK_ROUTE */
+	sock = socket(AF_NETLINK, SOCK_RAW, NETLINK_ROUTE);
+	if (sock == -1)
+	{
+		perror("socket");	
+		exit(EXIT_FAILURE);
+	}
+	close(sock);
+	std::cout << "Routing Netlink socket was created\n";
 
 	/* AF is the conventional choice in modern
 	 * socket programming, even though PF and
